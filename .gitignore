@@ -1,0 +1,7 @@
+_build*/
+snapshot*.png
+screenshot.png
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env

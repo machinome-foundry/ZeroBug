@@ -42,7 +42,7 @@ The gait is a geometric tripod demonstration, not a dynamics solver: alternate t
 
 ### Treat builder hardware as envelopes and printed overlap as an inventory
 
-The simulation draws one catalogue-sized EMAX ES08AII servo envelope per joint, using a reusable exact hardware node and authored joint placement. If the upstream placement intentionally nests separate bodies, `simulation/seats.py` records the exact pair inventory and measured overlap rather than weakening the global contract with an epsilon. Printed materials retain the source's grey scheme; servo housings, shafts, and electronics use distinct hardware colours.
+The simulation draws one catalogue-sized EMAX ES08AII servo envelope per joint, using a reusable exact hardware node and authored joint placement. `simulation/seats.py` records the six Coxa/body-bottom attachment pairs that intentionally share material, rather than weakening the global contract with an epsilon. Printed materials retain the source's grey scheme; servo housings, shafts, and electronics use distinct hardware colours.
 
 ### Make instructions the executable demo
 
@@ -61,7 +61,11 @@ The simulation draws one catalogue-sized EMAX ES08AII servo envelope per joint, 
 - The body top, body bottom, and spacer exports share a body coordinate system even though the README does not state it.
 - The print STLs are watertight one-body meshes after normal vertex processing; loading without vertex processing misleadingly reports one disconnected component per triangle.
 - The simulator OBJ groups reproduce the Coxa, femur, Tibia, and Sock STL bounds at 1:1000 scale, establishing that its placement matrices apply to the committed print geometry.
+- Independent inversion of the two gripper servo occurrences recovers the same ES08AII product frame: a +Y output axis, a 23.6 × 20.8 × 11.6 mm rounded case from X=-17.8..5.8 mm, and output hardware reaching Y=27.65 mm. A 0.05 mm radial seat clearance removes tessellation boundary contact at the tibia socket.
+- Reproducing the Processing transform stack requires both 180° X rotations around the right femur's 180° Y reflection. With that omitted the right femurs crossed the chassis and each other; with it restored, the isolated handed leg fixture has no positive-volume interference.
+- The complete default machine has exactly six positive-volume contacts: each Coxa print nests into the body bottom at its authored attachment seat. The paired front, middle, and rear volumes are 291.220, 324.302, and 322.132 mm³ respectively; all other rigid pairs are disjoint.
 
 ## Findings for the framework
 
 - The documented public API names `StepAssembly` with the STEP adapter, but the installed `solid_node.node` package does not export it. The supported `solid import-step` CLI still inventories the document and was used in a throwaway directory.
+- The documented public API imports rotational ports from `solid_node.node`, while the installed package rejects that path and explicitly directs callers to `solid_node.motion.ports`. The simulation follows the installed package's stated public import.

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zerobug-simulation"
+version = "0.1.0"
+description = "solid-node simulation layer for the ZeroBug hexapod"
+requires-python = ">=3.11"
+dependencies = ["solid-node>=0.6"]
+
+[tool.setuptools.packages.find]
+include = ["simulation*"]
+
+[tool.solid-node]
+model = "simulation.zerobug:ZeroBug"
+
+[tool.libresolid-studio]
+profile = "builder"
