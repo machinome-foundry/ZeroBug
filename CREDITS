@@ -1,0 +1,18 @@
+ZeroBug — DIY Hexapod Robot
+https://github.com/CoretechR/ZeroBug
+
+Original project: Max K (CoretechR) and upstream contributors.
+Upstream license: GNU GPL version 3; preserved in the root LICENSE.
+Source revision before the Foundry additions:
+e22368b621b2602db93df0bac9affcc740b416bf (a commit, not a release claim).
+
+Simulation and supporting work:
+Copyright 2026 Luis Henrique Cassis Fagundes.
+The simulation loads the original CAD, transcribes source dimensions and
+firmware kinematics, and adds controls, poses, hardware representations,
+measurements and tests. NOTICE distinguishes original software from adapted
+GPL material; the model is not an independently designed hexapod.
+
+Licensing record added 2026-09-21 in a history rewrite. Original author
+dates are preserved, not dates of the new licensing publication.
+Prior recipients' grants and upstream contributors' rights remain intact.

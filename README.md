@@ -1,5 +1,12 @@
 # ZeroBug - DIY Hexapod Robot
 
+## Foundry licensing
+
+The upstream design and firmware retain GPLv3. Original Foundry simulation
+software is AGPL-3.0-or-later, with GPL-derived files retaining GPLv3.
+See [CREDITS](CREDITS), [NOTICE](NOTICE) and
+[simulation/README.md](simulation/README.md) for the file-level scope and texts.
+
 Zerobug is a 3D-printed micro-servo hexapod robot powered by a Raspberry Pi Zero and a STM32F103. The Pi Zero is in charge of the input methods and front end, making the robot controllable via mouse, keyboard, multitouch or simply a Bluetooth Gamepad. To get the robot walking, the STM32 handles leg locomotion, inverse kinematics and controls its 18 servos.
 
 ![](ZeroBug.JPG)

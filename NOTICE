@@ -1,0 +1,38 @@
+ZeroBug Foundry simulation — licensing and modifications
+
+Upstream: Max K (CoretechR) and the ZeroBug contributors,
+https://github.com/CoretechR/ZeroBug
+Original CAD, firmware and other upstream material retain GNU GPL version 3,
+with the complete upstream text in LICENSE. No upstream grant is replaced
+or extended to an unrecorded later-version choice.
+
+simulation/kinematics.py adapts the inverse-kinematics conventions and
+transforms in ZeroBug/ZeroBug.cpp. simulation/layout.py transcribes dimensions,
+hip positions and gait constants from firmware and design sources, with
+additional measured CAD placements. These two files retain GPL-3.0-only;
+Luis Henrique Cassis Fagundes's 2026 modifications to them use that license.
+They are not represented as independent AGPL originals.
+
+Luis Henrique Cassis Fagundes's original 2026 Foundry contributions in the
+other simulation/*.py and simulation/tools/*.py files are AGPL-3.0-or-later,
+with the complete text in simulation/LICENSE. That grant also covers his
+docs/measurements.md, docs/two-link-angles.md, scripts/check-two-link-angles,
+Foundry openspec/ records, pyproject.toml, README/.gitignore additions,
+CREDITS, this NOTICE and simulation/README.md as introduced in this history.
+
+Modification record, 2026-09-21:
+The Foundry layer loads the unchanged printed STL bodies, transcribes the
+source layout and kinematics, adds controls and reproducible poses, represents
+hardware and measured seats, and checks these against the source. Body plates
+are separated by the explicitly recorded SEAT_GAP for mesh interrogation;
+this is a simulation placement, not a changed upstream STL.
+docs/measurements.md and source docstrings record the source boundaries.
+The original CAD and firmware files are unchanged.
+
+GPLv3 and AGPLv3 section 13 permit this GPLv3/AGPLv3 combination while each
+part retains its license; the AGPL network-interaction requirements apply
+to the combination as specified there. This is not a blanket relicense of
+upstream material. Distribute both texts and the source/notices required by
+their applicable terms. Outputs containing upstream design material retain
+its terms; running AGPL software does not by itself make all output AGPL.
+Previous recipients' grants are preserved.
