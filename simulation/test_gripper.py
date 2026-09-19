@@ -6,7 +6,7 @@
 
 import numpy as np
 
-from solid_node.test import TestCase
+from machinome.test import TestCase
 
 from .gripper import GripperFixture
 from .layout import GRIPPER_CENTER_X

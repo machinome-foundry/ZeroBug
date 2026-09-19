@@ -4,7 +4,7 @@
 
 """Fixed-default wrappers used for reproducible instruction snapshots."""
 
-from solid_node.simulation import Driver
+from machinome.simulation import Driver
 
 from .zerobug import ZeroBug
 

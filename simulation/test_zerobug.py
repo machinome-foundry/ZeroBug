@@ -8,13 +8,13 @@ from itertools import combinations
 
 import numpy as np
 
-from solid_node.motion.ports import declared_ports
-from solid_node.simulation import (
+from machinome.motion.ports import declared_ports
+from machinome.simulation import (
     ScenarioTest,
     qualified_drivers,
     qualified_instructions,
 )
-from solid_node.test import TestCase, testing_instant
+from machinome.test import TestCase, testing_instant
 
 from .layout import FOOT_TARGETS, LEG_NAMES
 from .seats import COXA_SEAT_CONTACTS

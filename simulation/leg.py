@@ -4,9 +4,9 @@
 
 """Handed three-joint leg stacks using ZeroBug's authored STL frames."""
 
-from solid_node.motion.ports import RotationalPort
-from solid_node.node import AssemblyNode, StlNode
-from solid_node.simulation import Driver
+from machinome.motion.ports import RotationalPort
+from machinome.node import AssemblyNode, StlNode
+from machinome.simulation import Driver
 
 from .hardware import EmaxES08AII
 from .layout import COXA_LENGTH, FEMUR_LENGTH, SEAT_GAP

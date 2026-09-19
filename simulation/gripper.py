@@ -4,9 +4,9 @@
 
 """The authored front gripper with one symmetric opening input."""
 
-from solid_node.motion.ports import RotationalPort
-from solid_node.node import AssemblyNode, StlNode
-from solid_node.simulation import Driver
+from machinome.motion.ports import RotationalPort
+from machinome.node import AssemblyNode, StlNode
+from machinome.simulation import Driver
 
 from .layout import LEFT_CLAW_PIVOT, RIGHT_CLAW_PIVOT, SEAT_GAP
 

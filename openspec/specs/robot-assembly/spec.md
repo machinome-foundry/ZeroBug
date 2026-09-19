@@ -9,7 +9,7 @@ TBD: Define the durable purpose of the ZeroBug assembly after the initial simula
 The simulation SHALL publish one ZeroBug machine containing the authored body top, body bottom, spacer, six Coxa prints, six femur prints, six Tibia prints, six Sock feet, the front gripper body and claws, and one builder-supplied micro-servo envelope at each leg joint.
 
 #### Scenario: Maker builds the default machine
-- **WHEN** a maker runs `solid build` with the default model
+- **WHEN** a maker runs `machinome build` with the default model
 - **THEN** the published tree contains the body, gripper, and six named legs with all required rigid parts
 
 ### Requirement: Upstream geometry remains authoritative

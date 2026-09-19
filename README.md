@@ -23,15 +23,15 @@ bash /home/pi/Desktop/hexapod/start_stream.sh
 
 ## Kinematic simulation
 
-The `simulation/` package adds a solid-node machine model around the original
+The `simulation/` package adds a machinome machine model around the original
 print files. It imports the body, gripper, Coxa, femur, Tibia, and Sock STLs as
 they are; the upstream geometry and firmware remain unchanged.
 
-From this repository in the LibreSolid Studio development workspace:
+From this repository in the Machinome Studio development workspace:
 
 ```sh
-PYTHONPATH="$PWD" ../../../.venv/bin/solid build
-PYTHONPATH="$PWD" ../../../.venv/bin/solid develop --web
+PYTHONPATH="$PWD" ../../../.venv/bin/machinome build
+PYTHONPATH="$PWD" ../../../.venv/bin/machinome develop --web
 ```
 
 The browser model exposes seven whole-robot controls rather than eighteen
@@ -58,12 +58,12 @@ The fast loop uses the faceted kernel, while the final command certifies the
 same contracts with the exact kernel wherever exact geometry is available:
 
 ```sh
-PYTHONPATH="$PWD" ../../../.venv/bin/solid test --faceted simulation/body.py
-PYTHONPATH="$PWD" ../../../.venv/bin/solid test --faceted simulation/gripper.py
-PYTHONPATH="$PWD" ../../../.venv/bin/solid test --faceted simulation/leg.py
-PYTHONPATH="$PWD" ../../../.venv/bin/solid test --faceted simulation/zerobug.py
+PYTHONPATH="$PWD" ../../../.venv/bin/machinome test --faceted simulation/body.py
+PYTHONPATH="$PWD" ../../../.venv/bin/machinome test --faceted simulation/gripper.py
+PYTHONPATH="$PWD" ../../../.venv/bin/machinome test --faceted simulation/leg.py
+PYTHONPATH="$PWD" ../../../.venv/bin/machinome test --faceted simulation/zerobug.py
 PYTHONPATH="$PWD" ../../../.venv/bin/pytest -q simulation/test_layout.py
-PYTHONPATH="$PWD" ../../../.venv/bin/solid test --exact simulation/zerobug.py
+PYTHONPATH="$PWD" ../../../.venv/bin/machinome test --exact simulation/zerobug.py
 ```
 
 `docs/measurements.md` records the reproducible STL probe. The default stance

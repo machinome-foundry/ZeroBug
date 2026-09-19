@@ -4,7 +4,7 @@
 
 """Mechanical contracts for the shared-frame printed body stack."""
 
-from solid_node.test import TestCase
+from machinome.test import TestCase
 
 from .body import BodyStack
 

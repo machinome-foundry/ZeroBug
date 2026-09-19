@@ -4,7 +4,7 @@
 
 """Firmware-derived symbolic kinematics for the ZeroBug machine."""
 
-from solid_node.math import acos, atan, cos, sin, sqrt
+from machinome.math import acos, atan, cos, sin, sqrt
 
 from .layout import BODY_CAD_TO_HIP, COXA_LENGTH, FEMUR_LENGTH, TIBIA_LENGTH
 

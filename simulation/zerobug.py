@@ -4,10 +4,10 @@
 
 """Driven whole-machine simulation for the ZeroBug hexapod."""
 
-from solid_node.math import cos, sin
-from solid_node.motion.ports import RotationalPort
-from solid_node.node import AssemblyNode
-from solid_node.simulation import Driver, Instruction
+from machinome.math import cos, sin
+from machinome.motion.ports import RotationalPort
+from machinome.node import AssemblyNode
+from machinome.simulation import Driver, Instruction
 
 from .body import BodyStack
 from .gripper import Gripper

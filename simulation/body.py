@@ -4,7 +4,7 @@
 
 """Printed ZeroBug body parts in their authored common coordinate frame."""
 
-from solid_node.node import AssemblyNode, StlNode
+from machinome.node import AssemblyNode, StlNode
 
 from .layout import SEAT_GAP
 

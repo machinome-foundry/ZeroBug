@@ -6,7 +6,7 @@
 
 import cadquery as cq
 
-from solid_node.node import CadQueryNode
+from machinome.node import CadQueryNode
 
 from .layout import (
     SERVO_CASE,
