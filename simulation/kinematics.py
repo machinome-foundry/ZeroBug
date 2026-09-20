@@ -4,7 +4,8 @@
 
 """Firmware-derived symbolic kinematics for the ZeroBug machine."""
 
-from machinome.math import acos, atan, cos, sin, sqrt
+from machinome.math import atan, cos, sin, sqrt
+from machinome_mechanics import two_link_angles
 
 from .layout import BODY_CAD_TO_HIP, COXA_LENGTH, FEMUR_LENGTH, TIBIA_LENGTH
 
@@ -42,18 +43,14 @@ def solve_leg(body_point, hip_xy):
         (radial - COXA_LENGTH) * (radial - COXA_LENGTH) + down * down
     )
     elevation = atan((radial - COXA_LENGTH) / down)
-    femur_inner = acos(
-        (TIBIA_LENGTH * TIBIA_LENGTH - FEMUR_LENGTH * FEMUR_LENGTH
-         - shoulder_to_foot * shoulder_to_foot)
-        / (-2.0 * FEMUR_LENGTH * shoulder_to_foot)
-    )
-    knee_inner = acos(
-        (shoulder_to_foot * shoulder_to_foot - TIBIA_LENGTH * TIBIA_LENGTH
-         - FEMUR_LENGTH * FEMUR_LENGTH)
-        / (-2.0 * FEMUR_LENGTH * TIBIA_LENGTH)
+    shoulder, elbow = two_link_angles(
+        shoulder_to_foot,
+        0.0,
+        FEMUR_LENGTH,
+        TIBIA_LENGTH,
     )
     return (
         atan(delta_y / delta_x),
-        90.0 - elevation - femur_inner,
-        90.0 - knee_inner,
+        90.0 - elevation - shoulder,
+        -elbow - 90.0,
     )

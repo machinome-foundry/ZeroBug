@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Luis Henrique Cassis Fagundes
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# See root CREDITS and NOTICE for upstream authorship and modifications.
+
+"""Assert the shared two-link adapter against ZeroBug's former equations."""
+
+import math
+import re
+import subprocess
+import tempfile
+from pathlib import Path
+
+from machinome.core.expressions import parse, render
+from solid2 import get_animation_time
+
+from simulation.kinematics import solve_leg, world_to_body
+from simulation.layout import (
+    BODY_CAD_TO_HIP,
+    COXA_LENGTH,
+    FEMUR_LENGTH,
+    FOOT_TARGETS,
+    HIP_POSITIONS,
+    STEP_HEIGHT,
+    TIBIA_LENGTH,
+)
+
+
+def former_solve(body_point, hip_xy):
+    delta_x = body_point[0] - hip_xy[0]
+    delta_y = body_point[1] - hip_xy[1]
+    down = -BODY_CAD_TO_HIP - body_point[2]
+    radial = math.sqrt(delta_x * delta_x + delta_y * delta_y)
+    distance = math.sqrt((radial - COXA_LENGTH) ** 2 + down * down)
+    elevation = math.degrees(math.atan((radial - COXA_LENGTH) / down))
+    femur_inner = math.degrees(math.acos(
+        (TIBIA_LENGTH**2 - FEMUR_LENGTH**2 - distance**2)
+        / (-2.0 * FEMUR_LENGTH * distance)
+    ))
+    knee_inner = math.degrees(math.acos(
+        (distance**2 - TIBIA_LENGTH**2 - FEMUR_LENGTH**2)
+        / (-2.0 * FEMUR_LENGTH * TIBIA_LENGTH)
+    ))
+    return (
+        math.degrees(math.atan(delta_y / delta_x)),
+        90.0 - elevation - femur_inner,
+        90.0 - knee_inner,
+    )
+
+
+def assert_same(label, body_point, hip_xy, tolerance=1e-10):
+    former = former_solve(body_point, hip_xy)
+    current = solve_leg(body_point, hip_xy)
+    difference = max(abs(a - b) for a, b in zip(former, current))
+    assert difference <= tolerance, (label, former, current, difference)
+    print(label, "max_difference", difference, "angles", current)
+
+
+def assert_same_error(label, body_point, hip_xy):
+    errors = []
+    for solver in (former_solve, solve_leg):
+        try:
+            solver(body_point, hip_xy)
+        except Exception as error:
+            errors.append(type(error))
+        else:
+            errors.append(None)
+    assert errors[0] is errors[1], (label, errors)
+    print(label, "error", errors[0].__name__)
+
+
+def evaluate_with_openscad(expressions, samples):
+    rendered = [render(parse(str(expression))) for expression in expressions]
+    lines = []
+    for sample in samples:
+        values = [source.replace("$t", repr(sample)) for source in rendered]
+        lines.append(f'echo("sample={sample}", {", ".join(values)});')
+    lines.append("cube(1);")
+    with tempfile.TemporaryDirectory(prefix="zerobug-two-link-") as directory:
+        source = Path(directory) / "probe.scad"
+        output = Path(directory) / "probe.stl"
+        source.write_text("\n".join(lines))
+        result = subprocess.run(
+            ["openscad", "-o", str(output), str(source)],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+    readings = []
+    for line in result.stderr.splitlines():
+        if not line.startswith("ECHO: \"sample="):
+            continue
+        readings.append(tuple(float(value) for value in re.findall(
+            r"-?[0-9]+(?:\.[0-9]+)?(?:e[+-]?[0-9]+)?", line
+        )[1:]))
+    assert len(readings) == len(samples), result.stderr
+    return readings
+
+
+for index, (target, hip) in enumerate(zip(FOOT_TARGETS, HIP_POSITIONS)):
+    assert_same(
+        f"default_{index}",
+        world_to_body(target, 40.0, 0.0, 0.0, 0.0),
+        hip,
+    )
+
+states = (
+    (25.0, -12.0, 12.0, -18.0, 20.0, 90.0),
+    (55.0, 12.0, -12.0, 18.0, 20.0, 270.0),
+    (40.0, 6.0, -7.0, 9.0, 10.0, 180.0),
+)
+for state_index, (height, roll, pitch, yaw, stride, phase) in enumerate(states):
+    for leg_index, (nominal, hip) in enumerate(zip(FOOT_TARGETS, HIP_POSITIONS)):
+        leg_phase = phase + (180.0 if leg_index % 2 else 0.0)
+        target = (
+            nominal[0],
+            nominal[1] + stride * math.cos(math.radians(leg_phase)),
+            nominal[2] + STEP_HEIGHT * (stride / 20.0)
+            * (0.5 + 0.5 * math.sin(math.radians(leg_phase))),
+        )
+        assert_same(
+            f"state_{state_index}_leg_{leg_index}",
+            world_to_body(target, height, roll, pitch, yaw),
+            hip,
+        )
+
+for label, span, down in (
+    ("near_inner", math.sqrt(25.1**2 - 1.0), 1.0),
+    ("near_outer", math.sqrt(112.9**2 - 1.0), 1.0),
+    ("negative_down", 40.0, -40.0),
+):
+    assert_same(
+        label,
+        (COXA_LENGTH + span, 0.0, -BODY_CAD_TO_HIP - down),
+        (0.0, 0.0),
+    )
+
+for label, point in (
+    ("inner_unreachable", (COXA_LENGTH + 1.0, 0.0, -BODY_CAD_TO_HIP - 1.0)),
+    ("outer_unreachable", (COXA_LENGTH + 120.0, 0.0, -BODY_CAD_TO_HIP - 1.0)),
+    ("planar_singular", (COXA_LENGTH, 0.0, -BODY_CAD_TO_HIP)),
+    ("yaw_singular", (0.0, 50.0, -BODY_CAD_TO_HIP - 40.0)),
+):
+    assert_same_error(label, point, (0.0, 0.0))
+
+t = get_animation_time()
+deferred_point = world_to_body(FOOT_TARGETS[0], 40.0 + 5.0 * t,
+                               3.0 * t, -2.0 * t, 4.0 * t)
+deferred = solve_leg(deferred_point, HIP_POSITIONS[0])
+samples = (-1.0, 0.0, 0.25, 1.0, 2.0)
+evaluated = evaluate_with_openscad(deferred, samples)
+for sample, actual in zip(samples, evaluated):
+    point = world_to_body(FOOT_TARGETS[0], 40.0 + 5.0 * sample,
+                          3.0 * sample, -2.0 * sample, 4.0 * sample)
+    expected = former_solve(point, HIP_POSITIONS[0])
+    difference = max(abs(a - b) for a, b in zip(expected, actual))
+    assert difference <= 1e-3, (sample, expected, actual, difference)
+    print("deferred", sample, "max_difference", difference, "angles", actual)
