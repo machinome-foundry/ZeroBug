@@ -74,3 +74,17 @@ degrees to a negative elevation.  The existing simulation does neither;
 supported poses stay in its established domain.  This focused helper migration
 preserves that pre-existing behavior and does not claim to repair firmware
 parity outside the modeled control envelope.
+
+## Packaging follow-up
+
+The project metadata now declares `machinome-mechanics>=0.1.0` alongside its
+existing machinome dependency.  This is packaging follow-up only: no runtime
+formula, CAD, control, or frame changed.  Machinome Mechanics 0.1.0 is founded
+but unpublished, so a standalone project installation currently requires the
+package from its source checkout rather than a public package index.
+`tomllib` confirmed Python `>=3.11` and the ordered dependency list, and an
+import through `PYTHONPATH="$PWD:/home/asa/devel/machinome-studio/machinome-mechanics"`
+loaded both the merged package helper and `simulation.kinematics.solve_leg`.
+`python -m build --no-isolation --wheel` succeeded; its generated METADATA
+carried `machinome>=0.6`, `machinome-mechanics>=0.1.0`, and Python `>=3.11`.
+The temporary wheel, build tree, and egg-info were removed after inspection.

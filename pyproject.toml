@@ -7,7 +7,7 @@ name = "zerobug-simulation"
 version = "0.1.0"
 description = "machinome simulation layer for the ZeroBug hexapod"
 requires-python = ">=3.11"
-dependencies = ["machinome>=0.6"]
+dependencies = ["machinome>=0.6", "machinome-mechanics>=0.1.0"]
 
 [tool.setuptools.packages.find]
 include = ["simulation*"]
