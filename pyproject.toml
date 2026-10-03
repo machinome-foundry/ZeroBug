@@ -16,4 +16,4 @@ include = ["simulation*"]
 model = "simulation.zerobug:ZeroBug"
 
 [tool.machinome-studio]
-profile = "builder"
+profile = "openspec-builder"
