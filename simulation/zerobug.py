@@ -6,7 +6,7 @@
 
 from machinome.math import cos, sin
 from machinome.motion.ports import RotationalPort
-from machinome.node import AssemblyNode
+from machinome.node.assembly import AssemblyNode
 from machinome.simulation import Driver, Instruction
 
 from .body import BodyStack

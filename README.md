@@ -58,12 +58,12 @@ The fast loop uses the faceted kernel, while the final command certifies the
 same contracts with the exact kernel wherever exact geometry is available:
 
 ```sh
-PYTHONPATH="$PWD" ../../../.venv/bin/machinome test --faceted simulation/body.py
-PYTHONPATH="$PWD" ../../../.venv/bin/machinome test --faceted simulation/gripper.py
-PYTHONPATH="$PWD" ../../../.venv/bin/machinome test --faceted simulation/leg.py
-PYTHONPATH="$PWD" ../../../.venv/bin/machinome test --faceted simulation/zerobug.py
+PYTHONPATH="$PWD" ../../../.venv/bin/machinome test --mesh simulation/body.py
+PYTHONPATH="$PWD" ../../../.venv/bin/machinome test --mesh simulation/gripper.py
+PYTHONPATH="$PWD" ../../../.venv/bin/machinome test --mesh simulation/leg.py
+PYTHONPATH="$PWD" ../../../.venv/bin/machinome test --mesh simulation/zerobug.py
 PYTHONPATH="$PWD" ../../../.venv/bin/pytest -q simulation/test_layout.py
-PYTHONPATH="$PWD" ../../../.venv/bin/machinome test --exact simulation/zerobug.py
+PYTHONPATH="$PWD" ../../../.venv/bin/machinome test --brep simulation/zerobug.py
 ```
 
 `docs/measurements.md` records the reproducible STL probe. The default stance

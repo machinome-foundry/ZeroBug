@@ -17,11 +17,11 @@ shared installation changed:
 ```sh
 export PYTHONPATH="$PWD:/home/asa/devel/machinome-studio/WTs/mechanics-two-link-angles"
 /home/asa/devel/machinome-studio/.venv/bin/python scripts/check-two-link-angles
-/home/asa/devel/machinome-studio/.venv/bin/machinome test --faceted simulation/leg.py
-/home/asa/devel/machinome-studio/.venv/bin/machinome test --faceted simulation/zerobug.py
+/home/asa/devel/machinome-studio/.venv/bin/machinome test --mesh simulation/leg.py
+/home/asa/devel/machinome-studio/.venv/bin/machinome test --mesh simulation/zerobug.py
 /home/asa/devel/machinome-studio/.venv/bin/pytest -q simulation/test_layout.py
-/home/asa/devel/machinome-studio/.venv/bin/machinome test --exact simulation/leg.py
-/home/asa/devel/machinome-studio/.venv/bin/machinome test --exact simulation/zerobug.py
+/home/asa/devel/machinome-studio/.venv/bin/machinome test --brep simulation/leg.py
+/home/asa/devel/machinome-studio/.venv/bin/machinome test --brep simulation/zerobug.py
 /home/asa/devel/machinome-studio/.venv/bin/machinome build
 /home/asa/devel/machinome-studio/.venv/bin/machinome snapshot --autocenter --viewall --imgsize 1000x800 --drive height=55 --drive roll=12 --drive pitch=-12 --drive yaw=18 --drive stride=20 --drive gait_phase=270 -o _build/two-link-angles-driven.png
 ```
