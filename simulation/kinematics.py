@@ -5,7 +5,7 @@
 """Firmware-derived symbolic kinematics for the ZeroBug machine."""
 
 from machinome.math import atan, cos, sin, sqrt
-from machinome_mechanics import two_link_angles
+from machinome.mechanics import two_link_angles
 
 from .layout import BODY_CAD_TO_HIP, COXA_LENGTH, FEMUR_LENGTH, TIBIA_LENGTH
 
